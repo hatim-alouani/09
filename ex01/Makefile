@@ -1,8 +1,8 @@
-SRCS = main.cpp
-NAME = MutantStack
+SRCS = main.cpp RPN.cpp
+NAME = RPN
 CC = c++ -Wall -Wextra -Werror -std=c++98
 OBJS = ${SRCS:.cpp=.o}
-HEADER = MutantStack.hpp
+HEADER = RPN.hpp
 
 all: $(NAME)
 

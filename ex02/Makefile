@@ -1,8 +1,8 @@
-SRCS = main.cpp
-NAME = MutantStack
+SRCS = main.cpp PmergeMe.cpp
+NAME = PmergeMe
 CC = c++ -Wall -Wextra -Werror -std=c++98
 OBJS = ${SRCS:.cpp=.o}
-HEADER = MutantStack.hpp
+HEADER = PmergeMe.hpp
 
 all: $(NAME)
 

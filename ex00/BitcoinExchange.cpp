@@ -1,7 +1,6 @@
 #include "BitcoinExchange.hpp"
 
 BitcoinExchange::BitcoinExchange() {}
-<<<<<<< HEAD
 
 BitcoinExchange::BitcoinExchange(const BitcoinExchange& other) {
     *this = other;
@@ -18,8 +17,17 @@ BitcoinExchange::~BitcoinExchange() {}
 
 void BitcoinExchange::loadDatabase(const std::string &file) {
     std::ifstream f(file.c_str());
+    if (!f.is_open()) {
+        std::cerr << "Error: could not open database file." << std::endl;
+        std::exit(1);
+    }
+
     std::string line;
     std::getline(f, line);
+    if (line != "date,exchange_rate") {
+        std::cerr << "Error: invalid database file." << std::endl;
+        std::exit(1);
+    }
 
     while (std::getline(f, line)) {
         std::string date, val;
@@ -50,7 +58,7 @@ bool BitcoinExchange::validDate(const std::string &date) {
 	int mounth= std::atoi(date.substr(5,2).c_str());
 	int day = std::atoi(date.substr(8,2).c_str());
 
-	return year>=2009 && mounth>=1 && mounth<=12 && day>=1 && day<=31;
+	return year >= 2009 && mounth >= 1 && mounth <= 12 && day >= 1 && day <= 31;
 }
 
 float BitcoinExchange::getRate(const std::string &date) {
@@ -66,12 +74,16 @@ float BitcoinExchange::getRate(const std::string &date) {
 void BitcoinExchange::processInput(const std::string &file) {
     std::ifstream f(file.c_str());
     if (!f.is_open()) { 
-        std::cout << "Error: could not open file.\n"; 
+        std::cerr << "Error: could not open file." << std::endl; 
         return; 
     }
 
     std::string line;
     std::getline(f, line);
+    if (line != "date | value") {
+        std::cerr << "Error: invalid input file." << std::endl;
+        return;
+    }
 
     while (std::getline(f, line)) {
         std::string date, val;
@@ -83,7 +95,7 @@ void BitcoinExchange::processInput(const std::string &file) {
         }
 
         if (i == line.size()) {
-            std::cout << "Error: bad input => " << line << "\n";
+            std::cerr << "Error: bad input => " << line << std::endl;
             continue;
         }
 
@@ -107,45 +119,27 @@ void BitcoinExchange::processInput(const std::string &file) {
             val.erase(val.size()-1);
 
         if (!validDate(date)) { 
-            std::cout << "Error: bad input => " << date << "\n"; 
+            std::cerr << "Error: bad input => " << date << std::endl; 
             continue; 
         }
 
-        double v = std::atof(val.c_str());
+        char* end;
+        double v = std::strtod(val.c_str(), &end);
+        if (*end != '\0') {
+            std::cerr << "Error: bad input => " << line << std::endl;
+            continue;
+        }
 
         if (v < 0) { 
-            std::cout << "Error: not a positive number.\n"; 
+            std::cerr << "Error: not a positive number." << std::endl; 
             continue; 
         }
         if (v > 1000) { 
-            std::cout << "Error: too large a number.\n"; 
+            std::cerr << "Error: too large a number." << std::endl; 
             continue; 
         }
 
-        std::cout << date << " => " << v << " = " << v * getRate(date) << "\n";
+        std::cerr << date << " => " << v << " = " << v * getRate(date) << std::endl;
     }
 }
 
-=======
-BitcoinExchange::BitcoinExchange(const BitcoinExchange &other) : data(other.data) {}
-BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &other) {
-    if (this != &other) {
-        data = other.data;
-    }
-    return *this;
-}
-BitcoinExchange::~BitcoinExchange() {}
-
-void BitcoinExchange::loadData(const std::string &filename) {
-    std::ifstream file(filename.c_str());
-    if (!file.is_open()) {
-        std::cerr << "Error: Could not open file " << filename << std::endl
-        return;
-    }
-    std::string line;
-    while (std::getline(file, line)) {
-    
-    }
-    file.close();
-}
->>>>>>> 75b5230 (push)
